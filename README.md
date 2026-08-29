@@ -8,6 +8,10 @@ Especificação completa: [.specs/features/controle-termico/spec.md](.specs/feat
 (requisitos `FR-###`/`NFR-###`, critérios `CA-###`) e
 [design.md](.specs/features/controle-termico/design.md) (arquitetura, FSM, ADRs).
 
+> **Nota sobre uso de IA**: a especificação e a implementação deste projeto
+> foram conduzidas com o GitHub Copilot usando o modelo **Claude Sonnet 5**,
+> seguindo um fluxo de desenvolvimento orientado a especificações (SDD).
+
 ## Arquitetura
 
 ```text

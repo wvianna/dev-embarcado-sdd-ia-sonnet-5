@@ -32,6 +32,25 @@ stateDiagram-v2
     FAIL_SENSOR --> IDLE_SAFE: 1 leitura válida
 ```
 
+## Fluxo de dados (loop principal, não bloqueante)
+
+```mermaid
+flowchart TD
+    A[loop] --> B{millis - lastSample >= 1500ms?}
+    B -- não --> H[server.handleClient]
+    B -- sim --> C[DallasTemperature.requestTemperatures + getTempC]
+    C --> D[SafetyController::update Inputs]
+    D --> E[Aplica PWM na resist. + atualiza estado]
+    E --> F[BuzzerPattern::update conforme estado]
+    F --> G[Atualiza buffer de tendência 120 pontos]
+    G --> H
+    H --> A
+```
+
+## Dashboard
+
+![Dashboard do painel térmico](imagens/dashboard.png)
+
 ## Pinagem (NodeMCU v2)
 
 | Componente | Pino | GPIO |
